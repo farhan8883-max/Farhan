@@ -199,7 +199,7 @@ section{padding:100px 8%;position:relative}
 .tags span{font-size:12px;padding:4px 12px;border-radius:20px;background:rgba(232,32,47,.15);color:var(--red-2)}
 .mi p{color:#c9cddb}
 
-/* ===== BUKTI KARYA (BARU) ===== */
+/* ===== BUKTI KARYA ===== */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
 .flt{padding:10px 22px;border-radius:30px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:500 14px 'Outfit',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.3s}
 .flt:hover{color:#fff;border-color:rgba(232,32,47,.5)}
@@ -224,9 +224,9 @@ section{padding:100px 8%;position:relative}
 .pempty{display:none;text-align:center;color:var(--muted);padding:40px 0}
 .pempty.show{display:block}
 
-
-/* Showcase Daarulhikam */
+/* Showcase (Daarulhikam & Kofee) */
 .dh{display:grid;grid-template-columns:1.05fr .95fr;gap:10px;align-items:center;margin-bottom:56px;margin-top:70px}
+.dh+.dh{margin-top:90px}
 .dh>*{min-width:0}
 .dh-card{padding:40px 44px;position:relative;z-index:2;border-color:rgba(232,32,47,.4);box-shadow:0 0 60px rgba(232,32,47,.14);margin-right:-24px;padding-right:56px}
 .dh-tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:30px;background:rgba(0,255,102,.1);border:1px solid rgba(0,255,102,.4);color:#4dffa0;font-size:12px;font-weight:700;letter-spacing:1.2px}
@@ -240,8 +240,6 @@ section{padding:100px 8%;position:relative}
 .pst h4{font-family:'Anton',sans-serif;font-weight:400;font-size:28px;letter-spacing:1px;color:var(--red-2);line-height:1.1}
 .pst p{font-size:12px;color:var(--muted)}
 @keyframes flo{50%{transform:translateY(-12px)}}
-@keyframes flo2{50%{transform:translateX(-50%) translateY(-10px)}}
-/* Figur orang + lingkaran: semua ukuran pakai persen dari lebar figur, jadi selalu pas di semua layar */
 .dh-fig{position:relative;isolation:isolate;z-index:1;width:min(100%,480px);aspect-ratio:1/1.05;margin-inline:auto;overflow:visible}
 .dh-fig .ring,.dh-fig .orb{position:absolute;left:50%;top:52%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
 .dh-fig .ring{width:96%;border:2px dashed rgba(232,32,47,.45);animation:spin 28s linear infinite}
@@ -258,14 +256,136 @@ section{padding:100px 8%;position:relative}
   font-size:clamp(10.5px,2.9vw,13px);font-weight:500;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:flo 5s ease-in-out infinite}
 .fb i{color:var(--red-2);margin-right:.45em}
 .fb.f1{top:2%;right:0}.fb.f2{bottom:17%;left:1%;animation-delay:-1.5s}.fb.f3{bottom:4%;right:0;animation-delay:-3s}
+
+/* Kofee: kartu di kanan, HP di kiri */
+.dh.rev{grid-template-columns:.95fr 1.05fr}
+.dh.rev .dh-card{margin-right:0;margin-left:0;padding:40px 44px}
+.dh.rev .ph-wrap{order:-1}
+
+/* Dekorasi: kartu kiri, HP kanan */
+.dh.dek .dh-card{margin-right:0;padding:40px 44px}
+/* Layar order bertema pink (Dekorasi) */
+.sbar.lt{background:#fff;color:#2b1a22}
+.ord.pink{background:#fff3f7;color:#4a1d2e}
+.ord.pink .o-h small{color:#e8467c}
+.ord.pink .o-h h4{color:#4a1d2e}
+.ord.pink .o-lbl{color:#c2305f}
+.ord.pink .o-in{background:#fff;border-color:rgba(232,70,124,.3);color:#4a1d2e}
+.ord.pink .o-in:focus{border-color:#e8467c}
+.ord.pink .o-bar{background:rgba(255,243,247,.98);border-top-color:rgba(232,70,124,.2)}
+.ord.pink .o-bar small{color:#c2305f}
+.ord.pink .o-bar b{font-size:12px}
+.ord.pink .o-bar button{background:linear-gradient(135deg,#ff6b9a,#e8467c);color:#fff;box-shadow:0 6px 16px rgba(232,70,124,.4)}
+.o-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.o-cats button{padding:8px 2px 6px;border-radius:12px;border:1px solid rgba(232,70,124,.25);background:#fff;color:#4a1d2e;font:600 10px 'Outfit',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.o-cats button span{font-size:18px}
+.o-cats button.on{background:#e8467c;color:#fff;border-color:#e8467c;box-shadow:0 6px 14px rgba(232,70,124,.35)}
+.o-note{font-size:10px;color:#a05a73;margin-top:10px;line-height:1.4}
+
+/* Game Kado: layar PIN + buka kado */
+.sbar.dk{background:#2a1647;color:#fff}
+.ord.game{background:radial-gradient(120% 80% at 50% 0,#4a2575,#1d1233 72%);color:#fff;overflow:hidden}
+.g-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;text-align:center}
+.g-screen[hidden]{display:none}
+.g-top .em{font-size:30px;display:block}
+.g-top h4{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:22px;margin-top:4px}
+.g-top p{font-size:10.5px;color:#d7c4ff;margin-top:2px}
+.g-pd{display:flex;gap:10px;height:16px}
+.g-pd i{width:13px;height:13px;border-radius:50%;border:2px solid #ff7ab8;transition:.2s}
+.g-pd i.on{background:#ff7ab8;box-shadow:0 0 12px #ff7ab8}
+.g-pd.bad{animation:gshake .4s}
+@keyframes gshake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.g-pad{display:grid;grid-template-columns:repeat(3,50px);gap:9px}
+.g-pad button{height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:600 17px 'Outfit',sans-serif;cursor:pointer;padding:0}
+.g-pad button:active{background:#ff7ab8;border-color:#ff7ab8}
+.g-pad .ghost{visibility:hidden}
+.g-boxes{display:flex;gap:10px}
+.g-boxes button{width:60px;height:68px;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);font-size:32px;cursor:pointer;padding:0;animation:gbob 2.2s ease-in-out infinite}
+.g-boxes button:nth-child(2){animation-delay:-.7s}.g-boxes button:nth-child(3){animation-delay:-1.4s}
+@keyframes gbob{50%{transform:translateY(-7px)}}
+.g-boxes button.open{animation:none;background:#ff7ab8;border-color:#ff7ab8;box-shadow:0 0 20px rgba(255,122,184,.7)}
+.g-msg{min-height:62px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.35;color:#ffe6a8;padding:0 8px;display:flex;align-items:center;justify-content:center}
+.g-btn{padding:9px 20px;border:0;border-radius:30px;background:linear-gradient(135deg,#ff9ac8,#ff5fa2);color:#fff;font:700 12px 'Outfit',sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(255,95,162,.45)}
+.g-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.g-conf span{position:absolute;top:-24px;font-size:16px;animation:gfall 1.8s ease-in forwards}
+@keyframes gfall{to{transform:translateY(560px) rotate(300deg);opacity:0}}
+
+/* Mockup HP */
+.ph-wrap{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ph-wrap::before{content:"";position:absolute;left:50%;top:44%;width:min(420px,90%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,rgba(255,77,90,.5),rgba(232,32,47,.22) 45%,rgba(47,107,255,.25) 80%);filter:blur(30px)}
+.phones{position:relative;z-index:1;width:100%;max-width:640px;display:flex;justify-content:safe center;gap:30px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:26px 24px 30px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.phones::-webkit-scrollbar{display:none}
+.phone{flex:0 0 auto;scroll-snap-align:center;width:min(70vw,262px);aspect-ratio:9/18.6;position:relative;border-radius:44px;padding:11px;
+  background:linear-gradient(145deg,#2b2d3c,#0b0c14 55%,#23253a);border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 34px 60px rgba(0,0,0,.65),0 0 46px rgba(232,32,47,.3),inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 2px #05060b}
+.phone::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:54px;border-radius:0 3px 3px 0;background:#2b2d3c}
+.phone::after{content:"";position:absolute;left:-3px;top:18%;width:3px;height:34px;border-radius:3px 0 0 3px;background:#2b2d3c;box-shadow:0 48px 0 #2b2d3c}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#15161f}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:20px;background:#000;z-index:6;pointer-events:none}
+.scr iframe{position:absolute;top:30px;left:0;width:390px;height:760px;border:0;background:#fff;display:block;transform-origin:0 0}
+.sbar{position:absolute;top:0;left:0;right:0;height:30px;z-index:5;background:#1b130e;display:flex;justify-content:space-between;align-items:center;padding:7px 20px 0;font-size:10px;font-weight:700;color:#fff;pointer-events:none}
+.sbar span:last-child{display:flex;gap:5px;font-size:9px}
+.ord{position:absolute;top:30px;left:0;right:0;bottom:0;background:#1b130e;color:#f3e6d3;font-family:'Outfit',sans-serif}
+.o-body{position:absolute;inset:0 0 64px 0;overflow-y:auto;overflow-x:hidden;padding:10px 14px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.o-body::-webkit-scrollbar{display:none}
+.o-h small{color:#c9a66b;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.o-h h4{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:25px;line-height:1.1;margin:2px 0 12px}
+.o-it{display:flex;align-items:center;gap:8px;padding:10px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(201,166,107,.18)}
+.o-it .em{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:rgba(201,166,107,.18);flex-shrink:0}
+.o-it .nm{flex:1;min-width:0;font-size:12px;font-weight:600;line-height:1.25}
+.o-it .nm small{display:block;color:#c9a66b;font-weight:400;font-size:11px;margin-top:2px}
+.o-q{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.o-q button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(201,166,107,.5);background:transparent;color:#c9a66b;font-size:14px;line-height:1;cursor:pointer;padding:0}
+.o-q button:active{background:#c9a66b;color:#1b130e}
+.o-q b{min-width:14px;text-align:center;font-size:12px}
+.o-lbl{display:block;font-size:10px;color:#c9a66b;letter-spacing:1px;text-transform:uppercase;margin:10px 0 4px}
+.o-in{width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(201,166,107,.3);background:rgba(255,255,255,.06);color:#fff;font:13px 'Outfit',sans-serif;outline:0}
+.o-in:focus{border-color:#c9a66b}
+.o-pay{display:flex;gap:6px}
+.o-pay button{flex:1;padding:8px 4px;border-radius:12px;border:1px solid rgba(201,166,107,.3);background:transparent;color:#d9c7ab;font:600 11px 'Outfit',sans-serif;cursor:pointer}
+.o-pay button.on{background:#c9a66b;color:#1b130e;border-color:#c9a66b}
+.o-sum{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(201,166,107,.35);display:flex;justify-content:space-between;font-size:12px;color:#d9c7ab}
+.o-bar{position:absolute;left:0;right:0;bottom:0;height:64px;padding:0 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(27,19,14,.97);border-top:1px solid rgba(201,166,107,.25)}
+.o-bar small{display:block;font-size:10px;color:#c9a66b}
+.o-bar b{font-size:14px}
+.o-bar button{padding:10px 16px;border:0;border-radius:30px;background:#c9a66b;color:#1b130e;font:700 12px 'Outfit',sans-serif;cursor:pointer}
+.o-ok{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:rgba(27,19,14,.97)}
+.o-ok.show{display:flex}
+.o-ok i{font-size:44px;color:#4dffa0}
+.o-ok h5{font-family:Georgia,serif;font-weight:400;font-size:22px}
+.o-ok p{font-size:12px;color:#d9c7ab}
+.o-ok button{margin-top:6px;padding:9px 20px;border:0;border-radius:30px;background:#c9a66b;color:#1b130e;font:700 12px 'Outfit',sans-serif;cursor:pointer}
+.scr .loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;z-index:0;padding:20px}
+.scr .loading i{display:block;font-size:30px;color:var(--red-2);margin-bottom:8px;animation:zap 1.2s infinite}
+.homebar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:84px;height:4px;border-radius:4px;background:rgba(255,255,255,.55);z-index:6;pointer-events:none;mix-blend-mode:difference}
+.ph-cap{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--muted)}
+.ph-cap b{color:#fff;font-weight:500}
+.ph-ctrl{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.ph-ctrl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;cursor:pointer;transition:.3s}
+.ph-ctrl button:hover{background:var(--red);border-color:transparent}
+.ph-dots{display:flex;gap:8px}
+.ph-dots i{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.3);transition:.35s}
+.ph-dots i.on{width:26px;background:var(--red-2)}
+.ph-fb{position:absolute;z-index:4;padding:.5em 1.05em;border-radius:30px;background:rgba(14,16,25,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);
+  font-size:13px;font-weight:500;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:flo 5s ease-in-out infinite;top:-6px;left:4%}
+.ph-fb i{color:var(--red-2);margin-right:.45em}
+.ph-fb.b2{top:-6px;bottom:auto;left:auto;right:4%;animation-delay:-2s}
+
 @media(max-width:992px){
-  .dh{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .dh,.dh.rev{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .dh+.dh{margin-top:60px}
   .dh-fig{order:-1;width:min(100%,420px)}
-  .dh-card{margin-right:0;padding:30px 24px;margin-top:-26px}
+  .dh-card,.dh.rev .dh-card,.dh.dek .dh-card{margin-right:0;margin-left:0;padding:30px 24px;margin-top:-26px}
+  .dh.dek .ph-wrap{order:-1}
+  .dh.rev .ph-wrap{order:-1}
+  .ph-fb{display:none}
 }
 @media(max-width:600px){
-  .dh-card{padding:24px 18px}.pstats{gap:8px}.pst{flex:1;min-width:0;padding:10px 6px}
+  .dh-card,.dh.rev .dh-card,.dh.dek .dh-card{padding:24px 18px}.pstats{gap:8px}.pst{flex:1;min-width:0;padding:10px 6px}
 }
+
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:3500;display:flex;justify-content:center;align-items:center;padding:20px;background:rgba(3,4,9,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:.35s}
 .lb.open{opacity:1;visibility:visible}
@@ -325,12 +445,11 @@ section{padding:100px 8%;position:relative}
 .center{text-align:center}.center .sec-sub{margin-inline:auto}
 footer{text-align:center;padding:30px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);background:rgba(0,0,0,.4)}
 
-/* Musik: tombol melayang tetap di kiri bawah (z-index di atas semua section, di bawah popup) */
+/* Musik */
 .music{position:fixed;left:22px;bottom:22px;z-index:2600;display:flex;align-items:center}
 .mbtn{position:relative;z-index:2;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;color:#fff;font-size:18px;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--red),#8e0d19);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 22px rgba(232,32,47,.55)}
 .music.on .mbtn{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 26px rgba(232,32,47,.8)}
-@keyframes mpulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 0 rgba(232,32,47,.65)}70%,100%{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 16px rgba(232,32,47,0)}}
 .mpanel{display:flex;align-items:center;gap:10px;margin-left:-30px;height:44px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;border-radius:0 40px 40px 0;
   background:rgba(14,16,25,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-left:0;transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,padding .45s}
 .music:hover .mpanel,.music:focus-within .mpanel{max-width:260px;opacity:1;padding:0 18px 0 42px}
@@ -475,7 +594,6 @@ section { scroll-margin-top: 82px; }
   .social { bottom: 12px; max-width: calc(100vw - 24px); gap: 4px; padding: 6px 9px; }
   .social a { width: 36px; height: 36px; font-size: 15px; }
   footer { padding: 24px 16px 145px; font-size: 12px; }
-  /* bukti karya */
   .wall { columns: 1; }
   .pplay span { width: 54px; height: 54px; }
   .lb { padding: 12px; }
@@ -497,18 +615,15 @@ section { scroll-margin-top: 82px; }
   .skill:hover, .pc:hover, .vf:hover, .yt:hover, .ctc:hover, .pf:hover { transform: none; }
 }
 
-/* ===== NAVIGASI MOBILE BARU ===== */
+/* ===== NAVIGASI MOBILE ===== */
 .menu-social{display:none}
 .dock{display:none}
 @media(max-width:992px){
-  /* header atas: kaca tetap, rapi */
   nav,nav.stuck{padding:calc(10px + env(safe-area-inset-top,0px)) 5% 10px}
   nav::before{opacity:1;background:rgba(7,8,15,.78)}
   .logo{font-size:24px}
   .burger{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(0,0,0,.35)}
   .burger.open{background:var(--red);border-color:transparent;box-shadow:0 0 22px rgba(232,32,47,.6)}
-
-  /* menu layar penuh */
   .nav-links{left:0;right:0;top:0;width:100%;max-width:none;height:100vh;height:100dvh;border:0;gap:2px;padding:90px 8% 40px;justify-content:center;align-items:flex-start;
     background:radial-gradient(70vw 70vw at 100% 0,rgba(232,32,47,.3),transparent 60%),radial-gradient(60vw 60vw at 0 100%,rgba(47,107,255,.22),transparent 60%),rgba(7,8,15,.97);
     clip-path:circle(0 at calc(100% - 5% - 22px) 40px);visibility:hidden;pointer-events:none;
@@ -528,8 +643,6 @@ section { scroll-margin-top: 82px; }
   .menu-social a:hover{background:var(--red);border-color:transparent}
   body.menu-open{overflow:hidden}
   body.menu-open .music,body.menu-open .dock{opacity:0;pointer-events:none}
-
-  /* sosmed samping hilang, diganti dock bawah */
   .social{display:none}
   .dock{display:flex;position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),520px);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:900;
     gap:4px;padding:7px;border-radius:26px;background:rgba(12,13,22,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);
@@ -542,7 +655,7 @@ section { scroll-margin-top: 82px; }
 }
 @media(max-width:360px){.dock a span{font-size:9.5px}.dock a i{font-size:15px}}
 
-/* ===== ANTI ZOOM: navbar, burger, lagu dibuat benar-benar statis ===== */
+/* ===== ANTI ZOOM ===== */
 html{overflow-x:hidden;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{overflow-x:hidden;touch-action:pan-x pan-y}
 section{overflow-x:clip}
@@ -722,11 +835,12 @@ nav,nav.stuck{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bott
   </div>
 </div>
 
-<!-- BUKTI KARYA: DAARULHIKAM -->
+<!-- BUKTI KARYA -->
 <section id="bukti">
   <h2 class="sec-title rv">Karya <span>Terpakai</span></h2>
-  <p class="sec-sub rv">Bukti nyata website yang saya buat sudah dipakai langsung. Foto dan video dokumentasinya ada di bawah.</p>
+  <p class="sec-sub rv">Bukti nyata website yang saya buat sudah dipakai langsung. Ada foto, video, dan tampilan HP yang bisa dicoba.</p>
 
+  <!-- 1) DAARULHIKAM -->
   <div class="dh rv">
     <div class="glass dh-card">
       <span class="dh-tag"><i class="fa-solid fa-circle-check"></i> DIPAKAI LANGSUNG</span>
@@ -739,7 +853,7 @@ nav,nav.stuck{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bott
         <div class="pst"><h4 id="cVid">0</h4><p>Video</p></div>
       </div>
       <div class="btns" style="margin-top:24px">
-        <a href="#wallTop" class="btn btn-p">Lihat Bukti <i class="fa-solid fa-arrow-down"></i></a>
+        <a href="#wallTop" class="btn btn-p" data-goto="daarul">Lihat Bukti <i class="fa-solid fa-arrow-down"></i></a>
         <a href="https://svelte2-ten.vercel.app/" target="_blank" rel="noopener" class="btn btn-s">Buka Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </div>
     </div>
@@ -753,9 +867,194 @@ nav,nav.stuck{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bott
     </div>
   </div>
 
+  <!-- 2) WEBSITE KOFEE (mockup HP) -->
+  <div class="dh rev rv" id="kofee">
+    <div class="ph-wrap">
+      <span class="ph-fb"><i class="fa-solid fa-mug-hot"></i> Website Kofee</span>
+      <span class="ph-fb b2"><i class="fa-solid fa-hand-pointer"></i> Bisa dicoba langsung</span>
+      <div class="phones" id="phones">
+        <div class="phone">
+          <div class="scr">
+            <span class="notch"></span>
+            <div class="sbar"><span>9:41</span><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="loading"><div><i class="fa-solid fa-mug-hot"></i>Memuat Website Kofee...</div></div>
+            <iframe id="kofeeFrame" data-src="https://website-kofee.vercel.app/" title="Website Kofee (tampilan HP)" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+            <span class="homebar"></span>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="scr">
+            <span class="notch"></span>
+            <div class="sbar"><span>9:41</span><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="ord" id="ord">
+              <div class="o-body">
+                <div class="o-h"><small>Kofee</small><h4>Keranjang</h4></div>
+                <div id="ordList"></div>
+                <label class="o-lbl" for="oName">Nama</label><input class="o-in" id="oName" placeholder="Nama kamu" autocomplete="off">
+                <label class="o-lbl" for="oTbl">Nomor meja</label><input class="o-in" id="oTbl" placeholder="Contoh: 5" inputmode="numeric" autocomplete="off">
+                <span class="o-lbl">Pembayaran</span>
+                <div class="o-pay" id="oPay"><button type="button" class="on">Tunai</button><button type="button">QRIS</button><button type="button">Transfer</button></div>
+                <div class="o-sum"><span>Jumlah item</span><b id="oCnt">0</b></div>
+              </div>
+              <div class="o-bar"><div><small>Total</small><b id="oTot">Rp 0</b></div><button type="button" id="oGo">Pesan Sekarang</button></div>
+              <div class="o-ok" id="oOk"><i class="fa-solid fa-circle-check"></i><h5>Pesanan terkirim</h5><p id="oOkTxt"></p><button type="button" id="oBack">Pesan lagi</button></div>
+            </div>
+            <span class="homebar"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ph-ctrl">
+        <button id="phPrev" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="ph-dots" id="phDots"><i class="on"></i><i></i></div>
+        <button id="phNext" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <p class="ph-cap"><b>Geser ke samping:</b> layar 1 website asli, layar 2 alur pesan (simulasi tampilan). Scroll di dalam HP untuk menjelajah.</p>
+    </div>
+    <div class="glass dh-card">
+      <span class="dh-tag"><i class="fa-solid fa-circle-check"></i> BISA DICOBA LANGSUNG</span>
+      <h3>Website <span>Kofee</span></h3>
+      <p>Website toko kopi dengan tampilan menarik dan fitur pemesanan online, supaya pelanggan mudah memesan kopi favorit mereka. Tampilan di HP di samping adalah website aslinya, jadi bisa langsung di-scroll dan diklik tanpa video.</p>
+      <div class="dh-chips"><span><i class="fa-solid fa-mobile-screen"></i> Responsif</span><span><i class="fa-solid fa-cart-shopping"></i> Pesan Online</span><span><i class="fa-solid fa-wand-magic-sparkles"></i> GSAP</span></div>
+      <div class="pstats">
+        <div class="pst"><h4 id="kAll">0</h4><p>Total Bukti</p></div>
+        <div class="pst"><h4 id="kImg">0</h4><p>Foto</p></div>
+        <div class="pst"><h4>1</h4><p>Live Demo</p></div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <a href="#wallTop" class="btn btn-p" data-goto="kofee">Lihat Bukti <i class="fa-solid fa-arrow-down"></i></a>
+        <a href="https://website-kofee.vercel.app/" target="_blank" rel="noopener" class="btn btn-s">Buka Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) WEBSITE DEKORASI (mockup HP) -->
+  <div class="dh dek rv" id="dekorasi">
+    <div class="glass dh-card">
+      <span class="dh-tag"><i class="fa-solid fa-circle-check"></i> BISA DICOBA LANGSUNG</span>
+      <h3>Website <span>Dekorasi</span></h3>
+      <p>Situs dekorasi bergaya modern dengan navigasi interaktif, tata letak responsif, dan galeri visual. HP di samping menampilkan website aslinya, dan layar kedua adalah form pesan yang langsung mengirim pesanan ke WhatsApp admin.</p>
+      <div class="dh-chips"><span><i class="fa-solid fa-mobile-screen"></i> Responsif</span><span><i class="fa-brands fa-whatsapp"></i> Pesan via WhatsApp</span><span><i class="fa-solid fa-images"></i> Galeri Visual</span></div>
+      <div class="pstats">
+        <div class="pst"><h4 id="dAll">0</h4><p>Total Bukti</p></div>
+        <div class="pst"><h4 id="dImg">0</h4><p>Foto</p></div>
+        <div class="pst"><h4>1</h4><p>Live Demo</p></div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <a href="#wallTop" class="btn btn-p" data-goto="dekor">Lihat Bukti <i class="fa-solid fa-arrow-down"></i></a>
+        <a href="https://dekorasi-blush.vercel.app/" target="_blank" rel="noopener" class="btn btn-s">Buka Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+    <div class="ph-wrap">
+      <span class="ph-fb"><i class="fa-solid fa-gift"></i> Website Dekorasi</span>
+      <span class="ph-fb b2"><i class="fa-brands fa-whatsapp"></i> Pesan lewat WhatsApp</span>
+      <div class="phones" id="dPhones">
+        <div class="phone">
+          <div class="scr">
+            <span class="notch"></span>
+            <div class="sbar lt"><span>9:41</span><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="loading"><div><i class="fa-solid fa-gift"></i>Memuat Website Dekorasi...</div></div>
+            <iframe id="dekFrame" data-src="https://dekorasi-blush.vercel.app/" title="Website Dekorasi (tampilan HP)" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+            <span class="homebar"></span>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="scr">
+            <span class="notch"></span>
+            <div class="sbar lt"><span>9:41</span><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="ord pink">
+              <div class="o-body">
+                <div class="o-h"><small>Dekorasi</small><h4>Pesan Dekorasi</h4></div>
+                <span class="o-lbl">Pilih jenis</span>
+                <div class="o-cats" id="dCats"></div>
+                <label class="o-lbl" for="dName">Nama</label><input class="o-in" id="dName" placeholder="Nama kamu" autocomplete="off">
+                <label class="o-lbl" for="dDate">Tanggal acara</label><input class="o-in" id="dDate" type="date">
+                <label class="o-lbl" for="dLoc">Lokasi acara</label><input class="o-in" id="dLoc" placeholder="Contoh: Batam Center" autocomplete="off">
+                <label class="o-lbl" for="dNote">Catatan</label><input class="o-in" id="dNote" placeholder="Tema, warna, jumlah tamu..." autocomplete="off">
+                <p class="o-note">Tombol di bawah membuka WhatsApp admin dengan pesan yang sudah terisi.</p>
+              </div>
+              <div class="o-bar"><div><small>Dipilih</small><b id="dPick">Ulang Tahun</b></div><button type="button" id="dGo"><i class="fa-brands fa-whatsapp"></i> Pesan</button></div>
+            </div>
+            <span class="homebar"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ph-ctrl">
+        <button id="dPrev" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="ph-dots" id="dDots"><i class="on"></i><i></i></div>
+        <button id="dNext" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <p class="ph-cap"><b>Geser ke samping:</b> layar 1 website asli, layar 2 form pesan yang terkirim ke WhatsApp.</p>
+    </div>
+  </div>
+
+  <!-- 4) GAME KADO KEJUTAN (mockup HP) -->
+  <div class="dh rev rv" id="kado">
+    <div class="ph-wrap">
+      <span class="ph-fb"><i class="fa-solid fa-cake-candles"></i> Game Kado Kejutan</span>
+      <span class="ph-fb b2"><i class="fa-solid fa-hand-pointer"></i> Coba langsung</span>
+      <div class="phones" id="gPhones">
+        <div class="phone">
+          <div class="scr">
+            <span class="notch"></span>
+            <div class="sbar dk"><span>9:41</span><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="loading"><div><i class="fa-solid fa-gift"></i>Memuat Game Kado...</div></div>
+            <iframe id="gameFrame" data-src="https://ulang-tahun-five-tau.vercel.app/" title="Game Kado Kejutan (tampilan HP)" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+            <span class="homebar"></span>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="scr">
+            <span class="notch"></span>
+            <div class="sbar dk"><span>9:41</span><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="ord game">
+              <div class="g-conf" id="gConf"></div>
+              <div class="g-screen" id="gPin">
+                <div class="g-top"><span class="em">🔒</span><h4>Masukkan PIN</h4><p>Simulasi: ketik 4 angka apa saja</p></div>
+                <div class="g-pd" id="gPd"><i></i><i></i><i></i><i></i></div>
+                <div class="g-pad" id="gPad"></div>
+              </div>
+              <div class="g-screen" id="gBox" hidden>
+                <div class="g-top"><span class="em">🎀</span><h4>Pilih kadomu</h4><p>Ketuk kotak kado untuk membuka</p></div>
+                <div class="g-boxes" id="gBoxes"><button type="button" data-i="0" aria-label="Kado 1">🎁</button><button type="button" data-i="1" aria-label="Kado 2">🎁</button><button type="button" data-i="2" aria-label="Kado 3">🎁</button></div>
+                <div class="g-msg" id="gMsg">Pilih satu kado dulu ya</div>
+                <button type="button" class="g-btn" id="gAgain" hidden>Main lagi</button>
+              </div>
+            </div>
+            <span class="homebar"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ph-ctrl">
+        <button id="gPrev" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="ph-dots" id="gDots"><i class="on"></i><i></i></div>
+        <button id="gNext" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <p class="ph-cap"><b>Geser ke samping:</b> layar 1 game asli, layar 2 simulasi alur login PIN dan buka kado.</p>
+    </div>
+    <div class="glass dh-card">
+      <span class="dh-tag"><i class="fa-solid fa-circle-check"></i> BISA DICOBA LANGSUNG</span>
+      <h3>Game <span>Kado Kejutan</span></h3>
+      <p>Game kecil bertema lucu dan estetik untuk kejutan ulang tahun: login dengan PIN, lalu buka kejutannya. HP di samping menampilkan game aslinya yang bisa langsung dimainkan, dan layar kedua adalah simulasi alur PIN sampai buka kado.</p>
+      <div class="dh-chips"><span><i class="fa-solid fa-mobile-screen"></i> Responsif</span><span><i class="fa-solid fa-lock"></i> Login PIN</span><span><i class="fa-solid fa-gamepad"></i> Game</span></div>
+      <div class="pstats">
+        <div class="pst"><h4 id="gAll">0</h4><p>Total Bukti</p></div>
+        <div class="pst"><h4 id="gImg">0</h4><p>Foto</p></div>
+        <div class="pst"><h4>1</h4><p>Live Demo</p></div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <a href="#wallTop" class="btn btn-p" data-goto="game">Lihat Bukti <i class="fa-solid fa-arrow-down"></i></a>
+        <a href="https://ulang-tahun-five-tau.vercel.app/" target="_blank" rel="noopener" class="btn btn-s">Buka Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+  </div>
+
   <div id="wallTop"></div>
   <div class="filters rv" id="filters" role="tablist" aria-label="Filter bukti">
     <button class="flt on" data-f="all" role="tab" aria-selected="true"><i class="fa-solid fa-layer-group"></i> Semua</button>
+    <button class="flt" data-f="daarul" role="tab" aria-selected="false"><i class="fa-solid fa-mosque"></i> Daarulhikam</button>
+    <button class="flt" data-f="kofee" role="tab" aria-selected="false"><i class="fa-solid fa-mug-hot"></i> Kofee</button>
+    <button class="flt" data-f="dekor" role="tab" aria-selected="false"><i class="fa-solid fa-gift"></i> Dekorasi</button>
+    <button class="flt" data-f="game" role="tab" aria-selected="false"><i class="fa-solid fa-cake-candles"></i> Game Kado</button>
     <button class="flt" data-f="img" role="tab" aria-selected="false"><i class="fa-solid fa-image"></i> Foto</button>
     <button class="flt" data-f="video" role="tab" aria-selected="false"><i class="fa-solid fa-circle-play"></i> Video</button>
   </div>
@@ -825,7 +1124,7 @@ nav,nav.stuck{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bott
 
 <footer>© 2026 Farhan • Spider Portfolio. All rights reserved.</footer>
 
-<!-- ===== LAGU: taruh file lagu di folder yang sama, lalu ganti nama file di src di bawah ini ===== -->
+<!-- ===== LAGU ===== -->
 <audio id="bgm" src="about.mp3" loop preload="auto"></audio>
 <div class="music" id="music" role="group" aria-label="Pemutar musik">
   <button class="mbtn" id="mBtn" aria-label="Putar atau jeda lagu" aria-pressed="false">
@@ -894,16 +1193,18 @@ mTrack.addEventListener('touchstart',e=>{mtx=e.touches[0].clientX},{passive:true
 mTrack.addEventListener('touchend',e=>{if(mtx===null)return;const d=e.changedTouches[0].clientX-mtx;if(Math.abs(d)>40)mv(d<0?1:-1);mtx=null});
 
 /* ---------- BUKTI KARYA ----------
-   Ganti isi daftar ini dengan file kamu (taruh file di folder yang sama dengan index.html; foto orang tanpa background = remove.png).
    type  : 'img' (foto/png) atau 'video' (mp4)
-   src   : nama file
-   poster: (video, opsional) gambar sampul. Kalau kosong, frame awal video dipakai.
-   who   : siapa/di mana karya ini dipakai
-   t, d  : judul dan keterangan singkat
-   ar    : (opsional) rasio kartu, contoh '16/9', '4/3', '3/4', '1/1'  */
+   site  : 'daarul' atau 'kofee' (untuk filter & hitungan)
+   src   : nama file (taruh di folder yang sama dengan index.html)
+   poster: (video, opsional) gambar sampul
+   who, t, d : siapa/di mana dipakai, judul, keterangan
+   ar    : rasio kartu, contoh '16/9', '4/3', '3/4', '1/1'  */
 const proofs=[
- {type:'img',src:'promosi.jpeg',who:'Pondok Pesantren Daarulhikam',t:'Website dipakai untuk informasi harian',d:'Tampilan website yang sedang digunakan oleh pengelola dan santri.',ar:'4/3'},
- {type:'video',src:'daarulhikam-video1.mp4',poster:'',who:'Pondok Pesantren Daarulhikam',t:'Video penggunaan aplikasi absensi',d:'Rekaman aplikasi yang dioperasikan langsung oleh pengguna.',ar:'16/9'},
+ {type:'img',site:'daarul',src:'promosi.jpeg',who:'Pondok Pesantren Daarulhikam',t:'Website dipakai untuk informasi harian',d:'Tampilan website yang sedang digunakan oleh pengelola dan santri.',ar:'4/3'},
+ {type:'video',site:'daarul',src:'daarulhikam-video1.mp4',poster:'',who:'Pondok Pesantren Daarulhikam',t:'Video penggunaan aplikasi absensi',d:'Rekaman aplikasi yang dioperasikan langsung oleh pengguna.',ar:'16/9'},
+ {type:'img',site:'kofee',src:'kopee.png',who:'Website Kofee',t:'Tampilan website toko kopi',d:'Halaman utama dan pemesanan kopi yang bisa dibuka langsung oleh pelanggan.',ar:'16/9'},
+ {type:'img',site:'dekor',src:'dekorasi.png',who:'Website Dekorasi',t:'Tampilan website dekorasi',d:'Situs dekorasi dengan galeri visual; pelanggan memesan lewat WhatsApp.',ar:'16/9'},
+ {type:'img',site:'game',src:'Screenshot (1847).png',who:'Game Kado Kejutan',t:'Tampilan game kado kejutan',d:'Game ulang tahun bertema lucu dan estetik: login PIN lalu buka kejutan.',ar:'16/9'},
 ];
 const wall=$('#wall'),lb=$('#lb'),lbMedia=$('#lbMedia');
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -911,22 +1212,28 @@ wall.innerHTML=proofs.map((p,i)=>{
  const v=p.type==='video';
  const media=v?`<video muted playsinline preload="metadata" ${p.poster?`poster="${SRC(p.poster)}"`:''} src="${SRC(p.src)}${p.poster?'':'#t=0.6'}"></video><div class="pplay"><span><i class="fa-solid fa-play"></i></span></div>`
   :`<img src="${SRC(p.src)}" alt="${esc(p.t)}" loading="lazy">`;
- return `<button type="button" class="glass pf rv" data-i="${i}" data-t="${p.type}" style="--d:${(i%3)*.1}s" aria-label="Buka ${esc(p.t)}">
+ return `<button type="button" class="glass pf rv" data-i="${i}" data-t="${p.type}" data-s="${p.site}" style="--d:${(i%3)*.1}s" aria-label="Buka ${esc(p.t)}">
   <div class="pm" style="--ar:${p.ar||'4/3'}"><span class="ptype"><i class="fa-solid ${v?'fa-circle-play':'fa-image'}"></i>${v?'VIDEO':'FOTO'}</span>${media}</div>
   <div class="pcap"><span class="who"><i class="fa-solid fa-circle-check"></i>${esc(p.who)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></button>`}).join('');
 wall.addEventListener('error',e=>{const im=e.target;if(im.tagName==='IMG'&&!im.dataset.failed){im.dataset.failed='1';console.warn('Gambar tidak ditemukan:',im.getAttribute('src'));im.src=PH}},true);
 
-/* hitungan */
-$('#cAll').textContent=proofs.length;
-$('#cImg').textContent=proofs.filter(p=>p.type==='img').length;
-$('#cVid').textContent=proofs.filter(p=>p.type==='video').length;
+/* hitungan per website */
+const cnt=(site,type)=>proofs.filter(p=>p.site===site&&(!type||p.type===type)).length;
+$('#cAll').textContent=cnt('daarul');$('#cImg').textContent=cnt('daarul','img');$('#cVid').textContent=cnt('daarul','video');
+$('#kAll').textContent=cnt('kofee');$('#kImg').textContent=cnt('kofee','img');
+$('#dAll').textContent=cnt('dekor');$('#dImg').textContent=cnt('dekor','img');
+$('#gAll').textContent=cnt('game');$('#gImg').textContent=cnt('game','img');
 
 /* filter */
 let curF='all';
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('.flt');if(!b)return;curF=b.dataset.f;
- $$('.flt').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
- let n=0;$$('.pf',wall).forEach(c=>{const ok=curF==='all'||c.dataset.t===curF;c.classList.toggle('hide',!ok);if(ok){n++;c.classList.add('in')}});
- $('#pempty').classList.toggle('show',n===0)});
+function setFilter(f){
+ curF=f;
+ $$('.flt').forEach(x=>{const on=x.dataset.f===f;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+ let n=0;$$('.pf',wall).forEach(c=>{const ok=f==='all'||c.dataset.t===f||c.dataset.s===f;c.classList.toggle('hide',!ok);if(ok){n++;c.classList.add('in')}});
+ $('#pempty').classList.toggle('show',n===0);
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.flt');if(b)setFilter(b.dataset.f)});
+$$('[data-goto]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.goto)));
 
 /* pratinjau video saat hover (desktop) */
 if(matchMedia('(hover:hover)').matches&&!reduce){
@@ -971,6 +1278,93 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
 let lx=null;
 lbMedia.addEventListener('touchstart',e=>{lx=e.touches[0].clientX},{passive:true});
 lbMedia.addEventListener('touchend',e=>{if(lx===null)return;const d=e.changedTouches[0].clientX-lx;if(Math.abs(d)>60&&!$('video',lbMedia))lbGo(d<0?1:-1);lx=null});
+
+/* ---------- Mockup HP (dipakai Kofee & Dekorasi) ---------- */
+function initPhones(o){
+ const box=document.getElementById(o.box),ph=$$('.phone',box),dots=$$('i',document.getElementById(o.dots));
+ const fr=document.getElementById(o.frame),scr=fr.parentElement,VW=390;
+ /* iframe dimuat saat terlihat; dirender lebar 390px lalu diskalakan pas ke layar HP */
+ const fit=()=>{const w=scr.clientWidth,h=scr.clientHeight-30;if(!w)return;const k=w/VW;
+  fr.style.width=VW+'px';fr.style.height=(h/k)+'px';fr.style.transform=`scale(${k})`};
+ fit();addEventListener('resize',fit);addEventListener('load',fit);
+ if('ResizeObserver' in window)new ResizeObserver(fit).observe(scr);
+ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){fr.src=fr.dataset.src;ob.disconnect()}},{rootMargin:'300px'}).observe(box);
+ let cur=0;
+ const go=i=>{cur=Math.max(0,Math.min(ph.length-1,i));const t=ph[cur];box.scrollTo({left:t.offsetLeft-(box.clientWidth-t.offsetWidth)/2,behavior:reduce?'auto':'smooth'})};
+ const sync=()=>{let best=0,bd=1e9;const c=box.scrollLeft+box.clientWidth/2;
+  ph.forEach((p,k)=>{const d=Math.abs(p.offsetLeft+p.offsetWidth/2-c);if(d<bd){bd=d;best=k}});
+  cur=best;dots.forEach((d,k)=>d.classList.toggle('on',k===best))};
+ box.addEventListener('scroll',sync,{passive:true});
+ document.getElementById(o.prev).onclick=()=>go(cur-1);document.getElementById(o.next).onclick=()=>go(cur+1);
+ dots.forEach((d,k)=>d.onclick=()=>go(k));
+ let dn=false,sx0=0,sl0=0;
+ box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('iframe,.ord'))return;dn=true;sx0=e.clientX;sl0=box.scrollLeft;box.style.scrollSnapType='none'});
+ addEventListener('pointermove',e=>{if(dn)box.scrollLeft=sl0-(e.clientX-sx0)});
+ addEventListener('pointerup',()=>{if(!dn)return;dn=false;box.style.scrollSnapType='';go(cur)});
+ addEventListener('load',()=>go(0));
+ addEventListener('resize',()=>go(cur));
+}
+initPhones({box:'phones',prev:'phPrev',next:'phNext',dots:'phDots',frame:'kofeeFrame'});
+initPhones({box:'dPhones',prev:'dPrev',next:'dNext',dots:'dDots',frame:'dekFrame'});
+initPhones({box:'gPhones',prev:'gPrev',next:'gNext',dots:'gDots',frame:'gameFrame'});
+
+/* ---------- Layar pesan Kofee (simulasi alur order) ---------- */
+(function(){
+ const items=[{e:'☕',n:'Es Kopi Susu Senja',p:22000,q:1},{e:'🥤',n:'Americano',p:18000,q:0},{e:'🍵',n:'Cappuccino',p:24000,q:0},{e:'🥐',n:'Croissant Butter',p:20000,q:0}];
+ const rp=n=>'Rp '+n.toLocaleString('id-ID');
+ const list=$('#ordList');
+ function draw(){
+  list.innerHTML=items.map((x,i)=>`<div class="o-it"><span class="em">${x.e}</span><div class="nm">${x.n}<small>${rp(x.p)}</small></div><div class="o-q"><button type="button" data-i="${i}" data-d="-1" aria-label="Kurangi">−</button><b>${x.q}</b><button type="button" data-i="${i}" data-d="1" aria-label="Tambah">+</button></div></div>`).join('');
+  $('#oTot').textContent=rp(items.reduce((a,x)=>a+x.p*x.q,0));
+  $('#oCnt').textContent=items.reduce((a,x)=>a+x.q,0);
+ }
+ list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=items[+b.dataset.i];x.q=Math.max(0,x.q+ +b.dataset.d);draw()});
+ $('#oPay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',$('#oPay')).forEach(k=>k.classList.toggle('on',k===b))});
+ $('#oGo').onclick=()=>{
+  const n=items.reduce((a,x)=>a+x.q,0);
+  if(!n){$('#oTot').textContent='Pilih menu dulu';setTimeout(draw,1200);return}
+  const nm=$('#oName').value.trim()||'Kamu',tb=$('#oTbl').value.trim();
+  $('#oOkTxt').textContent=`Terima kasih, ${nm}! ${n} item • ${$('#oTot').textContent}${tb?' • Meja '+tb:''}`;
+  $('#oOk').classList.add('show')};
+ $('#oBack').onclick=()=>{$('#oOk').classList.remove('show')};
+ draw();
+})();
+
+/* ---------- Layar pesan Dekorasi (kirim ke WhatsApp admin) ---------- */
+(function(){
+ const cats=[['🎂','Ulang Tahun'],['🎓','Wisuda'],['👋','Perpisahan'],['🍼','Aqiqah'],['🕌','Pengajian'],['💐','Bucket'],['🎁','Parcel']];
+ let sel=0;const box=$('#dCats');
+ const draw=()=>{box.innerHTML=cats.map((c,i)=>`<button type="button" data-i="${i}" class="${i===sel?'on':''}"><span>${c[0]}</span>${c[1]}</button>`).join('');$('#dPick').textContent=cats[sel][1]};
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;draw()});
+ $('#dGo').onclick=()=>{
+  const v=id=>$(id).value.trim(),d=$('#dDate').value;
+  const tgl=d?new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
+  const msg=[`Assalamu'alaikum, saya ingin pesan dekorasi ${cats[sel][1]}.`,
+   v('#dName')&&`Nama: ${v('#dName')}`,tgl&&`Tanggal acara: ${tgl}`,v('#dLoc')&&`Lokasi: ${v('#dLoc')}`,v('#dNote')&&`Catatan: ${v('#dNote')}`].filter(Boolean).join('\n');
+  window.open('https://wa.me/6285271106448?text='+encodeURIComponent(msg),'_blank','noopener');
+ };
+ draw();
+})();
+
+/* ---------- Layar Game Kado (simulasi PIN + buka kado) ---------- */
+(function(){
+ const pad=$('#gPad'),pd=$$('i',$('#gPd')),pinS=$('#gPin'),boxS=$('#gBox'),msg=$('#gMsg'),again=$('#gAgain'),conf=$('#gConf');
+ const keys=['1','2','3','4','5','6','7','8','9','','0','⌫'];
+ pad.innerHTML=keys.map(k=>k===''?'<button class="ghost" tabindex="-1" aria-hidden="true"></button>':`<button type="button" data-k="${k}" aria-label="${k==='⌫'?'Hapus':k}">${k}</button>`).join('');
+ const texts=['💌 Selamat ulang tahun! Semoga harimu penuh senyum.','🧸 Semoga hari-harimu manis dan menyenangkan.','🍰 Kejutan terakhir: kue enak sudah menunggu!'];
+ let pin='',opened=new Set();
+ const drawPin=()=>pd.forEach((d,k)=>d.classList.toggle('on',k<pin.length));
+ function boom(){const e=['🎉','✨','💖','🎈','🌸'];
+  for(let i=0;i<16;i++){const sp=document.createElement('span');sp.textContent=e[i%e.length];sp.style.left=Math.random()*100+'%';sp.style.animationDelay=(Math.random()*.4)+'s';conf.appendChild(sp);setTimeout(()=>sp.remove(),2400)}}
+ pad.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+  if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  drawPin();
+  if(pin.length===4)setTimeout(()=>{pinS.hidden=true;boxS.hidden=false;boom()},250)});
+ $('#gBoxes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i;b.classList.add('open');b.textContent=['💌','🧸','🍰'][i];opened.add(i);msg.textContent=texts[i];boom();
+  if(opened.size===3){setTimeout(()=>{msg.textContent='🎉 Semua kado sudah terbuka! Selamat ulang tahun!';again.hidden=false;boom()},1400)}});
+ again.onclick=()=>{pin='';opened.clear();drawPin();$$('button',$('#gBoxes')).forEach(b=>{b.classList.remove('open');b.textContent='🎁'});msg.textContent='Pilih satu kado dulu ya';again.hidden=true;boxS.hidden=true;pinS.hidden=false};
+})();
 
 /* ---------- Nav ---------- */
 const nav=$('#nav'),links=$('#links'),burger=$('#burger');
@@ -1101,7 +1495,6 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
  btn.onclick=()=>{if(bgm.paused){paused=false;play()}else{paused=true;bgm.pause();ui(false)}};
  vol.oninput=()=>bgm.volume=vol.value;
  bgm.addEventListener('error',()=>ui(false));
- bgm.addEventListener('pause',()=>{if(!document.hidden&&!paused&&!lb.classList.contains('open'))return;});
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){wasPlaying=!bgm.paused;bgm.pause()}else if(wasPlaying&&!paused)play()});
 })();
